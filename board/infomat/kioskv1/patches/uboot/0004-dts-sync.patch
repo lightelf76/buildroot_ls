@@ -1,0 +1,72 @@
+diff --git a/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-dispkzn3.dts b/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-dispkzn3.dts
+index 5ca2267ab..26bddc4ca 100644
+--- a/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-dispkzn3.dts
++++ b/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-dispkzn3.dts
+@@ -9,6 +9,11 @@
+ /dts-v1/;
+ 
+ #include "sun8i-t113s.dtsi"
++/ {
++	model = "Infomatika DISPKZN3";
++	compatible = "infomat,dispkzn3", "allwinner,sun8i-t113s";
++};
++
+ / {
+ 	aliases {
+ 		serial1 = &uart1;
+@@ -108,6 +113,8 @@
+ };
+ 
+ &pwm {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pwm7_pd_pin>;
+ 	status = "okay";
+ };
+ 
+@@ -150,6 +157,12 @@
+ 	};
+ };
+ 
++&ledc {
++	pinctrl-0 = <&ledc_pg_pin>;
++	pinctrl-names = "default";
++	status = "okay";
++};
++
+ &emac {
+ /*
+ 	nvmem-cells = <&eth0_macaddress>;
+@@ -208,11 +221,6 @@
+ 	status = "okay";
+ };
+ 
+-/ {
+-	model = "Infomatika DISPKZN3";
+-	compatible = "infomat,dispkzn3", "allwinner,sun8i-t113s";
+-};
+-
+ &cpu0 {
+ 	cpu-supply = <&reg_vcc_core>;
+ };
+diff --git a/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-kioskv1.dts b/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-kioskv1.dts
+index 48ae58eb4..edf16387c 100644
+--- a/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-kioskv1.dts
++++ b/dts/upstream/src/arm/allwinner/sun8i-t113s-infomat-kioskv1.dts
+@@ -4,6 +4,7 @@
+ #include <dt-bindings/interrupt-controller/irq.h>
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/leds/common.h>
++#include <dt-bindings/pwm/pwm.h>
+ 
+ /dts-v1/;
+ 
+@@ -64,7 +65,8 @@
+ 	};
+ 
+ 	panel: panel {
+-		compatible = "bananapi,s070wv20-ct16";
++		/*compatible = "bananapi,s070wv20-ct16";*/
++		compatible = "hannstar,hsd101pww2";
+ 		power-supply = <&reg_vcc3v3>;
+ 		backlight = <&backlight>;
+ 
